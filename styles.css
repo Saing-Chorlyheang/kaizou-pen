@@ -20,8 +20,8 @@ html { overflow-x: hidden; }
   --accent-3: #ff1478;
   --grad: linear-gradient(135deg, #ff4500 0%, #0057ff 55%, #ff1478 100%);
   --grad-soft: linear-gradient(135deg, rgba(255,69,0,0.09), rgba(0,87,255,0.09));
-  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Space Grotesk', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Kantumruy Pro', ui-monospace, monospace;
   --radius: 12px;
   --radius-lg: 18px;
 }
@@ -412,7 +412,7 @@ img { max-width: 100%; display: block; }
 }
 
 .hero-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: 'Bebas Neue', 'Kantumruy Pro', Impact, sans-serif;
   font-size: clamp(40px, 10vw, 128px);
   line-height: 0.9;
   letter-spacing: 0.01em;
@@ -552,7 +552,7 @@ img { max-width: 100%; display: block; }
   display: flex; gap: 60px;
   white-space: nowrap;
   animation: scroll 30s linear infinite;
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: 'Bebas Neue', 'Kantumruy Pro', Impact, sans-serif;
   font-size: 16px;
   font-weight: 400;
   letter-spacing: 0.2em;
@@ -577,7 +577,7 @@ img { max-width: 100%; display: block; }
   max-width: 720px;
 }
 .section-tag {
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: 'Bebas Neue', 'Kantumruy Pro', Impact, sans-serif;
   font-size: 15px;
   color: var(--accent);
   letter-spacing: 0.18em;
@@ -587,7 +587,7 @@ img { max-width: 100%; display: block; }
   border-left: 3px solid var(--accent);
 }
 .section-title {
-  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-family: 'Bebas Neue', 'Kantumruy Pro', Impact, sans-serif;
   font-size: clamp(28px, 6vw, 80px);
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -1798,7 +1798,7 @@ body.edit-mode .optional-slot[data-empty="true"]:focus::before {
 .block-body .font-default { font-family: 'Space Grotesk', system-ui, sans-serif; }
 .block-body .font-serif   { font-family: 'Playfair Display', Georgia, serif; }
 .block-body .font-mono    { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-.block-body .font-display { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.03em; }
+.block-body .font-display { font-family: 'Bebas Neue', 'Kantumruy Pro', Impact, sans-serif; letter-spacing: 0.03em; }
 .block-body .font-hand    { font-family: 'Caveat', cursive; font-weight: 700; }
 
 .block-cta {
@@ -1935,7 +1935,7 @@ body.edit-mode .optional-slot[data-empty="true"]:focus::before {
 [data-edit-key] .font-default { font-family: 'Space Grotesk', system-ui, sans-serif; }
 [data-edit-key] .font-serif   { font-family: 'Playfair Display', Georgia, serif; }
 [data-edit-key] .font-mono    { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-[data-edit-key] .font-display { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.03em; }
+[data-edit-key] .font-display { font-family: 'Bebas Neue', 'Kantumruy Pro', Impact, sans-serif; letter-spacing: 0.03em; }
 [data-edit-key] .font-hand    { font-family: 'Caveat', cursive; font-weight: 700; }
 
 /* ============ ADMIN EDIT BAR + INLINE EDIT MODE ============ */
@@ -2160,4 +2160,55 @@ html.has-3d .hero-visual.dragging { cursor: grabbing; }
   font-size: 14px; font-weight: 700;
   color: var(--text);
   background: var(--grad-soft);
+}
+
+/* ============ LANGUAGE SWITCH (ខ្មែរ | EN) ============ */
+.lang-switch {
+  display: inline-flex; align-items: center;
+  padding: 3px; gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: transparent;
+}
+.lang-btn {
+  padding: 5px 11px;
+  border-radius: 100px;
+  font-size: 12px; font-weight: 600; line-height: 1.2;
+  color: var(--text-dim);
+  transition: background 0.2s, color 0.2s;
+}
+.lang-btn[data-lang="km"] { font-family: 'Kantumruy Pro', var(--font-sans); }
+.lang-btn:hover { color: var(--text); }
+.lang-btn.active { background: var(--text); color: var(--bg); }
+
+/* Khmer script has stacked vowels/subscripts: give display type more room */
+html[lang="km"] .hero-title {
+  font-family: 'Kantumruy Pro', var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  font-size: clamp(34px, 7.4vw, 96px);
+}
+html[lang="km"] .section-title { line-height: 1.35; font-size: clamp(26px, 4.6vw, 60px); }
+/* Bebas Neue has no Khmer glyphs, so Khmer falls through to Kantumruy Pro; make it bold */
+html[lang="km"] .section-title,
+html[lang="km"] .section-tag,
+html[lang="km"] .marquee-track,
+html[lang="km"] .about-stat-num { font-weight: 700; letter-spacing: 0; }
+html[lang="km"] .section-tag,
+html[lang="km"] .marquee-track { line-height: 1.6; }
+html[lang="km"] body { line-height: 1.75; }
+html[lang="km"] .hero-sub,
+html[lang="km"] .section-sub,
+html[lang="km"] .about-text { line-height: 1.9; }
+
+.nav .logo { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .nav-actions { gap: 6px !important; }
+  .lang-btn { padding: 4px 7px; font-size: 11px; }
+  .track-btn span { display: none; }
+  .track-btn { padding: 8px 9px; }
+  .theme-toggle-icon { display: none; }
+  .cart-btn { padding: 8px 10px; gap: 6px; }
+  .cart-btn > span:not(.cart-count) { display: none; }
 }

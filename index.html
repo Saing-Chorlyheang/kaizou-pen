@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,12 +10,14 @@
 <meta name="description" content="Kaizou Pen — premium custom spinning pens engineered for pen spinners. Balanced, modded, ready to fly." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=25" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&family=Bebas+Neue&family=Kantumruy+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=28" />
 <script>
   (function(){
     var t = localStorage.getItem('kz-theme') || 'light';
     document.documentElement.setAttribute('data-theme', t);
+    var l = localStorage.getItem('kz-lang');
+    document.documentElement.lang = (l === 'en' || l === 'km') ? l : 'km';
   })();
 </script>
 <link rel="stylesheet" href="product-models.css?v=1" />
@@ -37,18 +39,22 @@
     <li><a href="#tricks" data-edit-key="nav.link.tricks">Tricks</a></li>
     <li><a href="#about" data-edit-key="nav.link.about">About</a></li>
   </ul>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light / dark mode">
+  <div class="nav-actions" style="display:flex;align-items:center;gap:16px;">
+    <div class="lang-switch" role="group" aria-label="Language / ភាសា">
+      <button type="button" class="lang-btn" data-lang="km" lang="km">ខ្មែរ</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light / dark mode" data-i18n-title="nav.themeTitle">
       <span class="theme-toggle-icon" id="themeIcon">☀️</span>
       <div class="theme-toggle-track"></div>
     </button>
-    <button class="track-btn" id="trackOrderBtn" title="Track your order">
+    <button class="track-btn" id="trackOrderBtn" title="Track your order" data-i18n-title="nav.trackTitle">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span>Track</span>
+      <span data-i18n="nav.track">Track</span>
     </button>
     <button class="cart-btn" id="cartBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span>Cart</span>
+      <span data-i18n="nav.cart">Cart</span>
       <span class="cart-count" id="cartCount">0</span>
     </button>
   </div>
@@ -63,7 +69,7 @@
     </div>
     <h1 class="hero-title">
       <span class="title-line" data-edit-key="hero.title.line1">Engineered</span>
-      <span class="title-line">for the <span class="gradient-text" data-edit-key="hero.title.accent">spin.</span></span>
+      <span class="title-line"><span data-i18n="hero.title.mid">for the </span><span class="gradient-text" data-edit-key="hero.title.accent">spin.</span></span>
     </h1>
     <p class="hero-tagline optional-slot" data-edit-key="hero.tagline" data-placeholder="+ Click to add a tagline below the title"></p>
     <p class="hero-sub" data-edit-key="hero.sub">
@@ -107,10 +113,10 @@
 <!-- Marquee -->
 <div class="marquee">
   <div class="marquee-track">
-    <span>BALANCED ⚡</span><span>MODDED</span><span>WEIGHT-TUNED ⚡</span>
-    <span>FRICTION-BALANCED</span><span>BUILT FOR SPINNERS ⚡</span><span>KAIZOU PEN</span>
-    <span>BALANCED ⚡</span><span>MODDED</span><span>WEIGHT-TUNED ⚡</span>
-    <span>FRICTION-BALANCED</span><span>BUILT FOR SPINNERS ⚡</span><span>KAIZOU PEN</span>
+    <span data-i18n="marquee.balanced">BALANCED ⚡</span><span data-i18n="marquee.modded">MODDED</span><span data-i18n="marquee.weight">WEIGHT-TUNED ⚡</span>
+    <span data-i18n="marquee.friction">FRICTION-BALANCED</span><span data-i18n="marquee.built">BUILT FOR SPINNERS ⚡</span><span>KAIZOU PEN</span>
+    <span data-i18n="marquee.balanced">BALANCED ⚡</span><span data-i18n="marquee.modded">MODDED</span><span data-i18n="marquee.weight">WEIGHT-TUNED ⚡</span>
+    <span data-i18n="marquee.friction">FRICTION-BALANCED</span><span data-i18n="marquee.built">BUILT FOR SPINNERS ⚡</span><span>KAIZOU PEN</span>
   </div>
 </div>
 
@@ -131,11 +137,11 @@
   <div class="shop-toolbar">
     <span class="shop-count" id="shopCount"></span>
     <div class="sort-control">
-      <span class="sort-label">Sort by price</span>
+      <span class="sort-label" data-i18n="shop.sortLabel">Sort by price</span>
       <div class="sort-btns">
-        <button class="sort-btn active" data-sort="default" title="Default order">Default</button>
-        <button class="sort-btn" data-sort="asc" title="Price: low to high">↑ Low</button>
-        <button class="sort-btn" data-sort="desc" title="Price: high to low">↓ High</button>
+        <button class="sort-btn active" data-sort="default" title="Default order" data-i18n="shop.sortDefault" data-i18n-title="shop.sortDefaultTitle">Default</button>
+        <button class="sort-btn" data-sort="asc" title="Price: low to high" data-i18n="shop.sortLow" data-i18n-title="shop.sortLowTitle">↑ Low</button>
+        <button class="sort-btn" data-sort="desc" title="Price: high to low" data-i18n="shop.sortHigh" data-i18n-title="shop.sortHighTitle">↓ High</button>
       </div>
     </div>
   </div>
@@ -252,7 +258,7 @@
     </div>
   </div>
   <div class="footer-social">
-    <span class="footer-social-label">Follow us</span>
+    <span class="footer-social-label" data-i18n="footer.follow">Follow us</span>
     <div class="footer-social-links">
       <a href="https://web.facebook.com/Kaizoupen/" class="social-link" target="_blank" rel="noopener noreferrer" title="Facebook">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
@@ -260,11 +266,11 @@
       </a>
       <a href="https://t.me/PenSpinningModCambodiaChannels" class="social-link" target="_blank" rel="noopener noreferrer" title="Telegram Channel">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.944l-2.967-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.835.953l-.52-.338z"/></svg>
-        <span>Channel</span>
+        <span data-i18n="footer.channel">Channel</span>
       </a>
       <a href="https://t.me/penspinningmodcambodia" class="social-link" target="_blank" rel="noopener noreferrer" title="Telegram Group">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.944l-2.967-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.835.953l-.52-.338z"/></svg>
-        <span>Group</span>
+        <span data-i18n="footer.group">Group</span>
       </a>
       <a href="https://youtube.com/@kaizou_pen?si=5Ug1ZAdyOlv_TBiy" class="social-link" target="_blank" rel="noopener noreferrer" title="YouTube">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -355,7 +361,7 @@
           <button class="qty-btn" id="pdpInc">+</button>
         </div>
         <button class="btn btn-primary pdp-add" id="pdpAdd">
-          <span>Add to cart</span>
+          <span data-i18n="pdp.add">Add to cart</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         </button>
       </div>
@@ -367,66 +373,66 @@
 <div class="checkout-overlay" id="checkoutOverlay" hidden>
   <div class="checkout">
     <header class="checkout-head">
-      <h3>Complete your order</h3>
+      <h3 data-i18n="co.title">Complete your order</h3>
       <button class="pdp-close" id="checkoutClose" aria-label="Close">×</button>
     </header>
     <form id="checkoutForm" class="checkout-body" novalidate>
       <div class="checkout-section">
-        <div class="checkout-section-title">Your info</div>
+        <div class="checkout-section-title" data-i18n="co.info">Your info</div>
         <div class="form-row">
-          <label>Full name *</label>
+          <label data-i18n="co.name">Full name *</label>
           <input type="text" id="coName" required maxlength="80" placeholder="Sok Pich" />
         </div>
         <div class="form-row">
-          <label>Phone or Telegram *</label>
-          <input type="text" id="coContact" required maxlength="80" placeholder="+855 12 345 678  or  @username" />
+          <label data-i18n="co.contact">Phone or Telegram *</label>
+          <input type="text" id="coContact" required maxlength="80" placeholder="+855 12 345 678  or  @username" data-i18n-ph="co.contactPh" />
         </div>
         <div class="form-row">
-          <label>Delivery address *</label>
-          <textarea id="coAddress" required rows="3" placeholder="House #, street, sangkat, khan, city/province"></textarea>
+          <label data-i18n="co.address">Delivery address *</label>
+          <textarea id="coAddress" required rows="3" placeholder="House #, street, sangkat, khan, city/province" data-i18n-ph="co.addressPh"></textarea>
         </div>
       </div>
 
       <div class="checkout-section">
-        <div class="checkout-section-title">Shipping</div>
+        <div class="checkout-section-title" data-i18n="co.shipping">Shipping</div>
         <div class="ship-options" id="shipOptions">
           <label class="ship-opt">
             <input type="radio" name="ship" value="Virak Buntham" checked />
             <span class="ship-name">Virak Buntham</span>
-            <span class="ship-note">Express · nationwide · $2 flat</span>
+            <span class="ship-note" data-i18n="co.ship.vb">Express · nationwide · $2 flat</span>
           </label>
           <label class="ship-opt">
             <input type="radio" name="ship" value="J&T" />
             <span class="ship-name">J&T Express</span>
-            <span class="ship-note">2–3 days · door-to-door · $2 flat</span>
+            <span class="ship-note" data-i18n="co.ship.jt">2–3 days · door-to-door · $2 flat</span>
           </label>
           <label class="ship-opt">
             <input type="radio" name="ship" value="Grab" />
-            <span class="ship-name">Grab delivery</span>
+            <span class="ship-name" data-i18n="co.ship.grab">Grab delivery</span>
             <span class="ship-note">Phnom Penh only · fee varies by location</span>
           </label>
           <label class="ship-opt">
             <input type="radio" name="ship" value="Direct" />
-            <span class="ship-name">Direct by seller</span>
+            <span class="ship-name" data-i18n="co.ship.direct">Direct by seller</span>
             <span class="ship-note">Phnom Penh only · fee varies by location</span>
           </label>
           <label class="ship-opt">
             <input type="radio" name="ship" value="__other__" />
-            <span class="ship-name">Other</span>
-            <span class="ship-note">Specify carrier</span>
+            <span class="ship-name" data-i18n="co.ship.other">Other</span>
+            <span class="ship-note" data-i18n="co.ship.otherNote">Specify carrier</span>
           </label>
         </div>
         <div class="ship-avail-note" id="shipAvailNote" hidden></div>
         <div class="form-row" id="shipOtherWrap" hidden>
-          <label>Carrier name *</label>
-          <input type="text" id="coShipOther" maxlength="60" placeholder="e.g. Kerry Express, Cambodia Post…" />
+          <label data-i18n="co.carrier">Carrier name *</label>
+          <input type="text" id="coShipOther" maxlength="60" placeholder="e.g. Kerry Express, Cambodia Post…" data-i18n-ph="co.carrierPh" />
         </div>
       </div>
 
       <div class="checkout-section">
-        <div class="checkout-section-title">Notes (optional)</div>
+        <div class="checkout-section-title" data-i18n="co.notes">Notes (optional)</div>
         <div class="form-row">
-          <textarea id="coNotes" rows="2" maxlength="300" placeholder="Anything we should know?"></textarea>
+          <textarea id="coNotes" rows="2" maxlength="300" placeholder="Anything we should know?" data-i18n-ph="co.notesPh"></textarea>
         </div>
       </div>
 
@@ -434,9 +440,9 @@
       <div class="checkout-error" id="checkoutError"></div>
     </form>
     <footer class="checkout-foot">
-      <button type="button" class="btn btn-ghost" id="checkoutBack">Back to cart</button>
+      <button type="button" class="btn btn-ghost" id="checkoutBack" data-i18n="co.back">Back to cart</button>
       <button type="button" class="btn btn-primary" id="checkoutSubmit">
-        <span>Place order</span>
+        <span data-i18n="co.submit">Place order</span>
       </button>
     </footer>
   </div>
@@ -446,17 +452,17 @@
 <div class="cart-overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer">
   <div class="cart-head">
-    <h3>Your cart</h3>
+    <h3 data-i18n="cart.title">Your cart</h3>
     <button class="cart-close" id="cartClose">×</button>
   </div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-foot">
     <div class="cart-total">
-      <span>Total</span>
+      <span data-i18n="cart.total">Total</span>
       <span id="cartTotal">$0</span>
     </div>
     <button class="btn btn-primary cart-checkout" id="cartCheckout">
-      <span>Checkout</span>
+      <span data-i18n="cart.checkout">Checkout</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </button>
   </div>
@@ -468,7 +474,7 @@
     <div class="payment-head">
       <div class="payment-head-icon">💳</div>
       <div>
-        <h3>Complete your payment</h3>
+        <h3 data-i18n="pay.title">Complete your payment</h3>
         <p id="paymentAmountLabel">via ABA PayWay</p>
       </div>
     </div>
@@ -476,13 +482,13 @@
       <div class="payment-qr-wrap">
         <img src="aba-qr.jpg" alt="ABA PayWay QR code" class="payment-qr-img" />
       </div>
-      <p class="payment-hint">Scan with <strong>ABA Mobile</strong> app to pay</p>
+      <p class="payment-hint" data-i18n="pay.scan">Scan with <strong>ABA Mobile</strong> app to pay</p>
       <a href="https://link.payway.com.kh/wS464008C" target="_blank" rel="noopener noreferrer" class="btn btn-ghost payment-payway-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Open ABA PayWay link
+        <span data-i18n="pay.link">Open ABA PayWay link</span>
       </a>
-      <div class="payment-divider"><span>After paying</span></div>
-      <p class="payment-upload-hint">Upload your payment screenshot as proof</p>
+      <div class="payment-divider"><span data-i18n="pay.after">After paying</span></div>
+      <p class="payment-upload-hint" data-i18n="pay.uploadHint">Upload your payment screenshot as proof</p>
       <label class="payment-upload-label" id="paymentUploadLabel">
         <input type="file" id="paymentScreenshot" accept="image/*" />
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -493,7 +499,7 @@
     </div>
     <div class="payment-foot">
       <button class="btn btn-primary payment-submit" id="paymentSubmit" disabled>
-        <span>Submit payment proof</span>
+        <span data-i18n="pay.submit">Submit payment proof</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -505,17 +511,17 @@
   <div class="track-sheet">
     <div class="track-head">
       <div>
-        <h3 class="track-title">Track your order</h3>
-        <p class="track-sub">Enter your phone / Telegram to find your orders</p>
+        <h3 class="track-title" data-i18n="track.title">Track your order</h3>
+        <p class="track-sub" data-i18n="track.sub">Enter your phone / Telegram to find your orders</p>
       </div>
       <button class="modal-close" id="trackClose">×</button>
     </div>
 
     <div class="track-lookup">
       <div class="track-input-row">
-        <input type="text" id="trackInput" placeholder="e.g. +855 12 345 678 or @username" autocomplete="off" />
+        <input type="text" id="trackInput" placeholder="e.g. +855 12 345 678 or @username" data-i18n-ph="track.ph" autocomplete="off" />
         <button class="btn btn-primary" id="trackLookupBtn">
-          <span>Search</span>
+          <span data-i18n="track.search">Search</span>
         </button>
       </div>
       <div class="track-error" id="trackError" hidden></div>
@@ -530,7 +536,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=2"></script>
-<script src="script.js?v=8"></script>
+<script src="i18n.js?v=1"></script>
+<script src="script.js?v=9"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",

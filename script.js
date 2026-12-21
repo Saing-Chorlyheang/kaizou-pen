@@ -32,7 +32,7 @@ async function loadProducts() {
     return;
   }
 
-  productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--text-faint); padding:60px 20px;">Loading pens…</div>`;
+  productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--text-faint); padding:60px 20px;">${window.I18N.t('shop.loading')}</div>`;
 
   const { data, error } = await window.sb
     .from('products')
@@ -42,13 +42,13 @@ async function loadProducts() {
 
   if (error) {
     console.error('Supabase error:', error);
-    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--accent-2); padding:60px 20px;">Couldn't load products. Check console.</div>`;
+    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--accent-2); padding:60px 20px;">${window.I18N.t('shop.loadError')}</div>`;
     return;
   }
 
   products = data || [];
   if (products.length === 0) {
-    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--text-faint); padding:60px 20px;">No pens yet. <a href="admin.html" style="color:var(--accent)">Add some in admin</a>.</div>`;
+    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--text-faint); padding:60px 20px;">${window.I18N.t('shop.empty')}</div>`;
     return;
   }
   renderProducts();
@@ -79,7 +79,7 @@ document.querySelectorAll('.sort-btn').forEach(btn => {
 
 function renderProducts() {
   const sorted = getSortedProducts();
-  if (shopCount) shopCount.textContent = `${sorted.length} pen${sorted.length !== 1 ? 's' : ''}`;
+  if (shopCount) shopCount.textContent = window.I18N.t('shop.count', sorted.length);
   // swap products for render then restore
   const _orig = products;
   products = sorted;
@@ -105,7 +105,7 @@ function renderProducts() {
           <div class="product-price">$${(p.price || 0).toLocaleString()}</div>
           <button class="add-btn" data-id="${p.id}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            <span>Add</span>
+            <span>${window.I18N.t('shop.add')}</span>
           </button>
         </div>
       </div>
@@ -163,11 +163,10 @@ function addToCart(id, btn) {
   if (btn) {
     btn.classList.add('added');
     const label = btn.querySelector('span');
-    const original = label.textContent;
-    label.textContent = 'Added';
+    label.textContent = window.I18N.t('shop.added');
     setTimeout(() => {
       btn.classList.remove('added');
-      label.textContent = original;
+      label.textContent = window.I18N.t('shop.add');
     }, 1200);
   }
 }
@@ -197,7 +196,7 @@ function renderCart() {
   cartTotal.textContent = `$${total.toLocaleString()}`;
 
   if (cart.size === 0) {
-    cartItems.innerHTML = `<div class="cart-empty">Your cart is empty.<br/>Pick a pen — they spin themselves.</div>`;
+    cartItems.innerHTML = `<div class="cart-empty">${window.I18N.t('cart.empty')}</div>`;
     cartCheckout.disabled = true;
     cartCheckout.style.opacity = 0.4;
     cartCheckout.style.pointerEvents = 'none';
@@ -360,7 +359,7 @@ function openPdp(id) {
   pdpSpec.textContent  = product.spec || '';
   pdpPrice.textContent = `$${(product.price || 0).toLocaleString()}`;
   pdpDesc.textContent  = product.description ||
-    'A balanced, modded spinning pen — hand-tested before shipping.';
+    window.I18N.t('pdp.defaultDesc');
   pdpQty.textContent   = pdpQuantity;
 
   const imgs = (product.images && product.images.length) ? product.images : [];
@@ -538,13 +537,13 @@ function renderCheckoutSummary(shippingMethod) {
 
   const shippingRow = fee !== null
     ? `<div class="checkout-summary-row">
-         <span>Shipping</span>
+         <span>${window.I18N.t('sum.shipping')}</span>
          <span>$${fee.toLocaleString()}</span>
        </div>`
     : fee === null && shippingMethod && shippingMethod !== 'Virak Buntham' && shippingMethod !== 'J&T'
       ? `<div class="checkout-summary-row">
-           <span>Shipping</span>
-           <span style="color:var(--text-dim);font-size:12px;">TBD · varies by location</span>
+           <span>${window.I18N.t('sum.shipping')}</span>
+           <span style="color:var(--text-dim);font-size:12px;">${window.I18N.t('sum.tbd')}</span>
          </div>`
       : '';
 
@@ -556,13 +555,13 @@ function renderCheckoutSummary(shippingMethod) {
       </div>
     `).join('')}
     <div class="checkout-summary-row subtotal-row">
-      <span>Products</span>
+      <span>${window.I18N.t('sum.products')}</span>
       <span>$${subtotal.toLocaleString()}</span>
     </div>
     ${shippingRow}
     <div class="checkout-summary-row total">
-      <span>Total</span>
-      <span>$${total.toLocaleString()}${fee === null && shippingMethod ? ' + shipping' : ''}</span>
+      <span>${window.I18N.t('sum.total')}</span>
+      <span>$${total.toLocaleString()}${fee === null && shippingMethod ? window.I18N.t('sum.plusShipping') : ''}</span>
     </div>
   `;
 }
@@ -586,8 +585,8 @@ shipOptions.addEventListener('change', () => {
     shipAvailNote.hidden = false;
     shipAvailNote.className = 'ship-avail-note ' + (avail ? 'avail-ok' : 'avail-warn');
     shipAvailNote.textContent = avail
-      ? '✓ Available now · Weekdays from 5:30 PM, Saturday & Sunday anytime · Phnom Penh area only · Shipping fee depends on your location.'
-      : '⚠ Not available right now · Available weekdays from 5:30 PM, Saturday & Sunday anytime · Phnom Penh area only · Shipping fee depends on your location.';
+      ? window.I18N.t('ship.availOk')
+      : window.I18N.t('ship.availWarn');
   } else {
     shipAvailNote.hidden = true;
   }
@@ -618,16 +617,16 @@ checkoutSubmit.addEventListener('click', async () => {
   const address = coAddress.value.trim();
   const shipChoice = shipOptions.querySelector('input[name="ship"]:checked');
 
-  if (!name)    { checkoutError.textContent = 'Please enter your name.';    coName.focus();    return; }
-  if (!contact) { checkoutError.textContent = 'Phone or Telegram is required.'; coContact.focus(); return; }
-  if (!address) { checkoutError.textContent = 'Delivery address is required.';  coAddress.focus(); return; }
-  if (!shipChoice) { checkoutError.textContent = 'Pick a shipping option.'; return; }
+  if (!name)    { checkoutError.textContent = window.I18N.t('co.errName');    coName.focus();    return; }
+  if (!contact) { checkoutError.textContent = window.I18N.t('co.errContact'); coContact.focus(); return; }
+  if (!address) { checkoutError.textContent = window.I18N.t('co.errAddress');  coAddress.focus(); return; }
+  if (!shipChoice) { checkoutError.textContent = window.I18N.t('co.errShip'); return; }
 
   let shippingMethod = shipChoice.value;
   if (shippingMethod === '__other__') {
     shippingMethod = coShipOther.value.trim();
     if (!shippingMethod) {
-      checkoutError.textContent = 'Please specify the carrier name.';
+      checkoutError.textContent = window.I18N.t('co.errCarrier');
       coShipOther.focus();
       return;
     }
@@ -642,7 +641,7 @@ checkoutSubmit.addEventListener('click', async () => {
   const notesValue = coNotes.value.trim();
 
   checkoutSubmit.disabled = true;
-  checkoutSubmit.querySelector('span').textContent = 'Placing order…';
+  checkoutSubmit.querySelector('span').textContent = window.I18N.t('co.placing');
 
   const savedOrderId = crypto.randomUUID();
 
@@ -662,9 +661,9 @@ checkoutSubmit.addEventListener('click', async () => {
 
     if (error) {
       console.error('Order failed:', error);
-      checkoutError.textContent = `Order failed: ${error.message}`;
+      checkoutError.textContent = window.I18N.t('co.failed', error.message);
       checkoutSubmit.disabled = false;
-      checkoutSubmit.querySelector('span').textContent = 'Place order';
+      checkoutSubmit.querySelector('span').textContent = window.I18N.t('co.submit');
       return;
     }
   }
@@ -680,7 +679,7 @@ checkoutSubmit.addEventListener('click', async () => {
   const first = shipOptions.querySelector('input[name="ship"]');
   if (first) first.checked = true;
   checkoutSubmit.disabled = false;
-  checkoutSubmit.querySelector('span').textContent = 'Place order';
+  checkoutSubmit.querySelector('span').textContent = window.I18N.t('co.submit');
 
   closeCheckout();
   openPaymentModal(savedOrderId, grandTotal);
@@ -702,11 +701,12 @@ let _pendingOrderId = null;
 
 function openPaymentModal(orderId, subtotal) {
   _pendingOrderId = orderId;
-  paymentAmountLabel.textContent = `Amount: $${subtotal.toLocaleString()} · ABA PayWay`;
+  paymentAmountLabel.dataset.amount = subtotal.toLocaleString();
+  paymentAmountLabel.textContent = window.I18N.t('pay.amount', paymentAmountLabel.dataset.amount);
   paymentError.textContent = '';
   paymentPreview.hidden = true;
   paymentPreview.src = '';
-  paymentUploadText.textContent = 'Choose screenshot';
+  paymentUploadText.textContent = window.I18N.t('pay.choose');
   paymentScreenshot.value = '';
   paymentSubmit.disabled = true;
   paymentOverlay.hidden = false;
@@ -734,11 +734,11 @@ paymentScreenshot.addEventListener('change', () => {
 
 paymentSubmit.addEventListener('click', async () => {
   const file = paymentScreenshot.files[0];
-  if (!file) { paymentError.textContent = 'Please choose your payment screenshot.'; return; }
+  if (!file) { paymentError.textContent = window.I18N.t('pay.errChoose'); return; }
 
   paymentError.textContent = '';
   paymentSubmit.disabled = true;
-  paymentSubmit.querySelector('span').textContent = 'Uploading…';
+  paymentSubmit.querySelector('span').textContent = window.I18N.t('pay.uploading');
 
   try {
     let screenshotUrl = '(no-storage)';
@@ -784,9 +784,9 @@ paymentSubmit.addEventListener('click', async () => {
     showToast('Payment proof submitted — track your order with the Track button ✓');
   } catch (err) {
     console.error('Payment upload failed:', err);
-    paymentError.textContent = `Upload failed: ${err.message}`;
+    paymentError.textContent = window.I18N.t('pay.failed', err.message);
     paymentSubmit.disabled = false;
-    paymentSubmit.querySelector('span').textContent = 'Submit payment proof';
+    paymentSubmit.querySelector('span').textContent = window.I18N.t('pay.submit');
   }
 });
 
@@ -850,19 +850,45 @@ let editMode = false;
 let dirty = new Map();      // key -> latest pending value
 let saveTimer = null;
 
-async function loadSiteContent() {
-  if (!window.SUPABASE_CONFIGURED) return;
-  const { data, error } = await window.sb.from('site_content').select('*');
-  if (error) {
-    console.warn('site_content load failed:', error.message);
-    return;
-  }
-  const map = new Map((data || []).map(r => [r.key, r.value]));
+// site_content holds English under "<key>" and optional Khmer under "km:<key>".
+// Khmer falls back to i18n.js (I18N.editKm), then to the English value.
+let siteContentMap = new Map();
+const editDefaults = new Map(); // English text shipped in index.html
+
+function captureEditDefaults() {
   document.querySelectorAll('[data-edit-key]').forEach(el => {
-    const v = map.get(el.dataset.editKey);
+    if (el.classList.contains('dynamic-block')) return;
+    const k = el.dataset.editKey;
+    if (!editDefaults.has(k)) editDefaults.set(k, el.innerHTML);
+  });
+}
+
+function contentKey(key) {
+  return window.I18N.lang === 'km' ? 'km:' + key : key;
+}
+
+function applySiteContent() {
+  const km = window.I18N.lang === 'km';
+  document.querySelectorAll('[data-edit-key]').forEach(el => {
+    if (el.classList.contains('dynamic-block')) return;
+    const k = el.dataset.editKey;
+    let v;
+    if (km) v = siteContentMap.get('km:' + k) ?? window.I18N.editKm[k];
+    if (v === undefined) v = siteContentMap.get(k) ?? editDefaults.get(k);
     if (v !== undefined && v !== null) el.innerHTML = sanitizeHTML(v);
   });
   refreshOptionalSlots();
+}
+
+async function loadSiteContent() {
+  captureEditDefaults();
+  applySiteContent(); // show built-in Khmer right away, before the fetch
+  if (window.SUPABASE_CONFIGURED) {
+    const { data, error } = await window.sb.from('site_content').select('*');
+    if (error) console.warn('site_content load failed:', error.message);
+    else siteContentMap = new Map((data || []).map(r => [r.key, r.value]));
+  }
+  applySiteContent();
 }
 
 // ============ DYNAMIC TEXT BLOCKS ============
@@ -1180,7 +1206,10 @@ function handleEditBlur(e) {
   }
   // Reapply sanitized HTML so what's saved == what's shown
   el.innerHTML = value;
-  dirty.set(key, value);
+  // Editing while the site is in Khmer saves the Khmer version ("km:<key>")
+  const saveKey = contentKey(key);
+  siteContentMap.set(saveKey, value);
+  dirty.set(saveKey, value);
   scheduleSave();
   refreshOptionalSlots();
 }
@@ -1509,25 +1538,20 @@ const STATUS_STEPS = [
   { key: 'delivered',        label: 'Delivered',         icon: '🎉' },
 ];
 
-const STATUS_MSG = {
-  awaiting_payment: "We've received your order. Payment proof is under review.",
-  confirmed:        "Payment confirmed! We're preparing your pen.",
-  shipped:          "Your pen is on the way! Check your contact for tracking info.",
-  delivered:        "Delivered! Enjoy your pen. 🖊",
-  cancelled:        "This order has been cancelled. Contact us for help.",
-};
+// Status labels and messages live in i18n.js ('status.<key>', 'msg.<key>').
+let lastTrackOrders = null; // re-rendered when the language changes
 
 function renderTrackingCard(order) {
   const stepIndex = STATUS_STEPS.findIndex(s => s.key === order.status);
   const isCancelled = order.status === 'cancelled';
-  const date = new Date(order.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const date = window.I18N.t('date.fmt', new Date(order.created_at));
 
   const stepsHtml = STATUS_STEPS.map((s, i) => {
     const done    = !isCancelled && i <= stepIndex;
     const current = !isCancelled && i === stepIndex;
     return `<div class="ts-step ${done ? 'done' : ''} ${current ? 'current' : ''}">
       <div class="ts-dot">${done ? s.icon : ''}</div>
-      <div class="ts-label">${s.label}</div>
+      <div class="ts-label">${window.I18N.t('status.' + s.key)}</div>
     </div>`;
   }).join('<div class="ts-line"></div>');
 
@@ -1539,27 +1563,27 @@ function renderTrackingCard(order) {
   <div class="track-card ${isCancelled ? 'cancelled' : ''}">
     <div class="track-card-head">
       <div>
-        <div class="track-order-id">Order #${order.id.slice(0,8).toUpperCase()}</div>
+        <div class="track-order-id">${window.I18N.t('track.order', order.id.slice(0,8).toUpperCase())}</div>
         <div class="track-order-date">${date}</div>
       </div>
-      <div class="track-status-badge status-${order.status}">${order.status.replace('_', ' ')}</div>
+      <div class="track-status-badge status-${order.status}">${window.I18N.t('status.' + order.status)}</div>
     </div>
     ${items ? `<div class="track-items">${items}</div>` : ''}
     <div class="track-timeline">${stepsHtml}</div>
-    <div class="track-msg ${isCancelled ? 'track-msg-cancel' : ''}">${STATUS_MSG[order.status] || ''}</div>
-    <div class="track-total">Total: <strong>$${((order.subtotal || 0) + (order.shipping_fee || 0)).toLocaleString()}</strong>${order.shipping_fee ? ` (incl. $${order.shipping_fee} shipping)` : ''}</div>
+    <div class="track-msg ${isCancelled ? 'track-msg-cancel' : ''}">${window.I18N.t('msg.' + order.status)}</div>
+    <div class="track-total">${window.I18N.t('track.total')} <strong>$${((order.subtotal || 0) + (order.shipping_fee || 0)).toLocaleString()}</strong>${order.shipping_fee ? window.I18N.t('track.inclShipping', order.shipping_fee) : ''}</div>
   </div>`;
 }
 
 async function lookupOrders(contact) {
   if (!window.SUPABASE_CONFIGURED) {
-    trackError.textContent = 'Supabase not configured.';
+    trackError.textContent = window.I18N.t('track.notConfigured');
     trackError.hidden = false;
     return;
   }
 
   trackLookupBtn.disabled = true;
-  trackLookupBtn.querySelector('span').textContent = 'Searching…';
+  trackLookupBtn.querySelector('span').textContent = window.I18N.t('track.searching');
   trackError.hidden = true;
   trackResults.hidden = true;
 
@@ -1571,20 +1595,21 @@ async function lookupOrders(contact) {
     .limit(10);
 
   trackLookupBtn.disabled = false;
-  trackLookupBtn.querySelector('span').textContent = 'Search';
+  trackLookupBtn.querySelector('span').textContent = window.I18N.t('track.search');
 
   if (error) {
-    trackError.textContent = 'Could not fetch orders. Try again.';
+    trackError.textContent = window.I18N.t('track.fetchError');
     trackError.hidden = false;
     return;
   }
 
   if (!data || data.length === 0) {
-    trackError.textContent = 'No orders found for that phone / Telegram. Check the number and try again.';
+    trackError.textContent = window.I18N.t('track.none');
     trackError.hidden = false;
     return;
   }
 
+  lastTrackOrders = data;
   trackOrderList.innerHTML = data.map(renderTrackingCard).join('');
   trackResults.hidden = false;
 }
@@ -1597,6 +1622,7 @@ async function lookupByIds(ids) {
     .in('id', ids)
     .order('created_at', { ascending: false });
   if (data && data.length) {
+    lastTrackOrders = data;
     trackOrderList.innerHTML = data.map(renderTrackingCard).join('');
     trackResults.hidden = false;
   }
@@ -1627,10 +1653,32 @@ trackOverlay.addEventListener('click', e => { if (e.target === trackOverlay) clo
 
 trackLookupBtn.addEventListener('click', () => {
   const val = trackInput.value.trim();
-  if (!val) { trackError.textContent = 'Please enter your phone or Telegram username.'; trackError.hidden = false; return; }
+  if (!val) { trackError.textContent = window.I18N.t('track.errEmpty'); trackError.hidden = false; return; }
   lookupOrders(val);
 });
 trackInput.addEventListener('keydown', e => { if (e.key === 'Enter') trackLookupBtn.click(); });
+
+// ============ LANGUAGE SWITCH ============
+// i18n.js swaps static markup itself; here we redraw everything built in JS.
+document.addEventListener('kz:langchange', () => {
+  applySiteContent();
+  if (products.length) renderProducts();
+  renderCart();
+  if (!checkoutOverlay.hidden) {
+    const sel = shipOptions.querySelector('input[name="ship"]:checked');
+    renderCheckoutSummary(sel ? sel.value : null);
+    if (!shipAvailNote.hidden) shipOptions.dispatchEvent(new Event('change'));
+  }
+  if (!paymentOverlay.hidden && paymentAmountLabel.dataset.amount) {
+    paymentAmountLabel.textContent = window.I18N.t('pay.amount', paymentAmountLabel.dataset.amount);
+  }
+  if (!paymentScreenshot.files || !paymentScreenshot.files.length) {
+    paymentUploadText.textContent = window.I18N.t('pay.choose');
+  }
+  if (lastTrackOrders && !trackResults.hidden) {
+    trackOrderList.innerHTML = lastTrackOrders.map(renderTrackingCard).join('');
+  }
+});
 
 // ============ INIT ============
 (async () => {
