@@ -1588,11 +1588,7 @@ async function lookupOrders(contact) {
   trackResults.hidden = true;
 
   const { data, error } = await window.sb
-    .from('orders')
-    .select('*')
-    .ilike('contact', `%${contact.trim()}%`)
-    .order('created_at', { ascending: false })
-    .limit(10);
+    .rpc('track_orders', { p_contact: contact.trim() }); // status + items only, no personal data
 
   trackLookupBtn.disabled = false;
   trackLookupBtn.querySelector('span').textContent = window.I18N.t('track.search');
@@ -1617,10 +1613,7 @@ async function lookupOrders(contact) {
 async function lookupByIds(ids) {
   if (!window.SUPABASE_CONFIGURED || !ids.length) return;
   const { data } = await window.sb
-    .from('orders')
-    .select('*')
-    .in('id', ids)
-    .order('created_at', { ascending: false });
+    .rpc('track_orders', { p_ids: ids });
   if (data && data.length) {
     lastTrackOrders = data;
     trackOrderList.innerHTML = data.map(renderTrackingCard).join('');
